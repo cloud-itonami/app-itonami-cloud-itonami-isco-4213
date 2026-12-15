@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-421-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4213",
+  "ontologySha256": "cc644e6dedd11ed49ea2b73bd098ab81cd1b7051a7e41452596d11e97cc230f2",
+  "ontologyMetadataSha256": "e22c1d2b8d3bda1df45fc827368ee62c0987897fcdb173300e4be00331d88084",
+  "sdkTreeSha256": "326806e9a5be70819c5df6cfc2ea3aa54fa0b186d916485deb90834d4b7f62df",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a778a286194f564d45170b1b35580662468a242c0d795a3f99ad3b07ee68fcdb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5e196ad82d429601f064109e2a7935abce4ac0c6c987b7cce0be0b874e56ab4d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9d077cd016b79fca203060d90f8e689e1bfd3225d671be4972746712c44529dc"
+    },
+    {
+      "path": "sdk/ontology/actions/approveLoanAgreement.ts",
+      "sha256": "1184c2c98eed18fd35ba8e3994d28eab0ac1ae33a1641a9239f2aace48e1c685"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateGovernorDecision.ts",
+      "sha256": "c7cd6418efc4af15831453bf3381e0ab23bed59dc318c92637bcbb903ef551a4"
+    },
+    {
+      "path": "sdk/ontology/actions/holdLoanAgreement.ts",
+      "sha256": "9690b367c5e87e4397b36c1ea1e55eac067f87659e55908d28134806caa4097c"
+    },
+    {
+      "path": "sdk/ontology/actions/intakePledgedItem.ts",
+      "sha256": "08220c6f8e022e517fec16b8d2335d000312a4f8413451d5a7c6379e9b932dca"
+    },
+    {
+      "path": "sdk/ontology/actions/redeemPledgedItem.ts",
+      "sha256": "bb82d20f53371f49d1ff9da4e62d6f902eb26b90a4538174c34723eddc03ceda"
+    },
+    {
+      "path": "sdk/ontology/actions/sealVaultSlot.ts",
+      "sha256": "84a62dbd264780c3879e65bd688cbb3d4cb886e0596c23fd3ab6a07033de1c89"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f6346769fa7ecb95935d76522c6322f10a813a7c3323add48d1c7851c257433e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "292d16f0b264065e809c0217ea5db85b7a0e5fde4abd1e378ab3adfe27dacf45"
+    },
+    {
+      "path": "sdk/ontology/objects/AppraisalReport.ts",
+      "sha256": "9d7a5ca25e6eb3e25b38b5fa45d339c1612d2d2d6d2c7ab58d958bddd7441c43"
+    },
+    {
+      "path": "sdk/ontology/objects/BorrowerRecord.ts",
+      "sha256": "859c2beb5d5f678df8131642ef9df9b967bacf6afe41af2b1d7d933bc4453899"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "909d6950d03851c9f5913964ecb8a04c342e3a17d98bd4a13bdba9f984d171e1"
+    },
+    {
+      "path": "sdk/ontology/objects/LoanAgreement.ts",
+      "sha256": "ed9f86db1ab95442580e6c129fa917e1e7341944ee70e46ded2fee119546c0b7"
+    },
+    {
+      "path": "sdk/ontology/objects/PledgedItem.ts",
+      "sha256": "629cbceef22284181bc1d319b64bcddec12055ffe65ef955a309cf50cd4c8e61"
+    },
+    {
+      "path": "sdk/ontology/objects/VaultSlot.ts",
+      "sha256": "be2e12a059149e0f5343fd5beafbe2d9afae16d65241945f2b927522dfd420e4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

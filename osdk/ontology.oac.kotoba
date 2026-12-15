@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4213
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.pawnbrokingisco4213.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4213")
+  (:iri-base "https://itonami.cloud/ns/pawnbroking-isco-4213#")
+
+  (class :pawnbroking-isco-4213/PledgedItem
+    (:extends [:kotoba/Resource])
+    (:implements [:pawnbroking-isco-4213/DomainGovernedArtifact])
+    (:primary-key :pawnbroking-isco-4213/entityId)
+    (:required [:pawnbroking-isco-4213/entityId :pawnbroking-isco-4213/itemDescription :pawnbroking-isco-4213/categoryCode :pawnbroking-isco-4213/estimatedValue :pawnbroking-isco-4213/vaultSlot :pawnbroking-isco-4213/intakeTimestamp :pawnbroking-isco-4213/isInVault])
+    (:invariant "Hard invariants always hold and never override; soft invariants may be overridden by governor discretion with audit trail.")
+    (:meaning "Independent governance authority that gates all loan decisions through hard and soft invariants, ensuring consumer protection and regulatory"))
+
+  (class :pawnbroking-isco-4213/LoanAgreement
+    (:extends [:kotoba/Resource])
+    (:implements [:pawnbroking-isco-4213/DomainGovernedArtifact])
+    (:primary-key :pawnbroking-isco-4213/entityId)
+    (:required [:pawnbroking-isco-4213/entityId :pawnbroking-isco-4213/principalAmount :pawnbroking-isco-4213/interestRate :pawnbroking-isco-4213/termDays :pawnbroking-isco-4213/borrowerId :pawnbroking-isco-4213/disbursementTimestamp :pawnbroking-isco-4213/maturityTimestamp])
+    (:invariant "Actor transitions follow ADR-2607011000; no state transition may bypass the :govern node.")
+    (:meaning "State-graph actor implementing the :intake -> :advise -> :govern -> :decide pipeline with commit, escalate, and hold branches."))
+
+  (class :pawnbroking-isco-4213/BorrowerRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:pawnbroking-isco-4213/DomainGovernedArtifact])
+    (:primary-key :pawnbroking-isco-4213/entityId)
+    (:required [:pawnbroking-isco-4213/entityId :pawnbroking-isco-4213/displayName :pawnbroking-isco-4213/identityVerified :pawnbroking-isco-4213/riskTier :pawnbroking-isco-4213/registrationTimestamp :pawnbroking-isco-4213/totalLoansOutstanding])
+    (:invariant "Advisor output is advisory only; final authority rests with the governor.")
+    (:meaning "Advisory component that provides valuation and risk assessment inputs to the governor before the :decide node."))
+
+  (class :pawnbroking-isco-4213/VaultSlot
+    (:extends [:kotoba/Resource])
+    (:implements [:pawnbroking-isco-4213/DomainGovernedArtifact])
+    (:primary-key :pawnbroking-isco-4213/entityId)
+    (:required [:pawnbroking-isco-4213/entityId :pawnbroking-isco-4213/slotLabel :pawnbroking-isco-4213/capacityUnits :pawnbroking-isco-4213/currentOccupancy :pawnbroking-isco-4213/isSealed :pawnbroking-isco-4213/lastAccessTimestamp])
+    (:invariant "Vault access requires dual authorization: governor decision plus physical robotics confirmation.")
+    (:meaning "Physical-AI robotics interface managing vault slot operations including item placement, retrieval, and seal verification."))
+
+  (class :pawnbroking-isco-4213/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:pawnbroking-isco-4213/DomainGovernedArtifact])
+    (:primary-key :pawnbroking-isco-4213/entityId)
+    (:required [:pawnbroking-isco-4213/entityId :pawnbroking-isco-4213/decisionCode :pawnbroking-isco-4213/rationale :pawnbroking-isco-4213/hardInvariantTriggered :pawnbroking-isco-4213/decisionTimestamp :pawnbroking-isco-4213/actorNodeId])
+    (:invariant "No loan agreement may be created for a borrower record where identityVerified is false.")
+    (:meaning "Pre-intake identity verification component ensuring borrower records meet KYC requirements before any loan process begins."))
+
+  (class :pawnbroking-isco-4213/AppraisalReport
+    (:extends [:kotoba/Resource])
+    (:implements [:pawnbroking-isco-4213/DomainGovernedArtifact])
+    (:primary-key :pawnbroking-isco-4213/entityId)
+    (:required [:pawnbroking-isco-4213/entityId :pawnbroking-isco-4213/appraisedValue :pawnbroking-isco-4213/conditionGrade :pawnbroking-isco-4213/appraisalMethod :pawnbroking-isco-4213/appraisalTimestamp :pawnbroking-isco-4213/isApproved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An appraisal-support document generated during collateral intake, providing valuation data for a pledged item."))
+
+  (relation :pawnbroking-isco-4213/pledgedItemHasLoanAgreement
+    (:from :pawnbroking-isco-4213/PledgedItem)
+    (:to :pawnbroking-isco-4213/LoanAgreement)
+    (:foreign-key :pawnbroking-isco-4213/entityId))
+
+  (relation :pawnbroking-isco-4213/loanAgreementBorrowerRecord
+    (:from :pawnbroking-isco-4213/LoanAgreement)
+    (:to :pawnbroking-isco-4213/BorrowerRecord)
+    (:foreign-key :pawnbroking-isco-4213/entityId))
+
+  (relation :pawnbroking-isco-4213/pledgedItemStoredInVaultSlot
+    (:from :pawnbroking-isco-4213/PledgedItem)
+    (:to :pawnbroking-isco-4213/VaultSlot)
+    (:foreign-key :pawnbroking-isco-4213/entityId))
+
+  (relation :pawnbroking-isco-4213/pledgedItemHasAppraisalReport
+    (:from :pawnbroking-isco-4213/PledgedItem)
+    (:to :pawnbroking-isco-4213/AppraisalReport)
+    (:foreign-key :pawnbroking-isco-4213/entityId))
+
+  (relation :pawnbroking-isco-4213/governorDecisionGovernsLoanAgreement
+    (:from :pawnbroking-isco-4213/GovernorDecision)
+    (:to :pawnbroking-isco-4213/LoanAgreement)
+    (:foreign-key :pawnbroking-isco-4213/entityId))
+
+  (action :pawnbroking-isco-4213/intake-pledged-item
+    (:target :pawnbroking-isco-4213/PledgedItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new physical item as collateral, triggering the :intake state-graph node and initiating appraisal workflow."))
+
+  (action :pawnbroking-isco-4213/approve-loan-agreement
+    (:target :pawnbroking-isco-4213/LoanAgreement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commit a loan agreement after governor approval, disbursing funds and sealing the pledged item in the vault."))
+
+  (action :pawnbroking-isco-4213/hold-loan-agreement
+    (:target :pawnbroking-isco-4213/LoanAgreement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Place a loan agreement on hold when a hard invariant is triggered, preventing disbursement until resolved."))
+
+  (action :pawnbroking-isco-4213/redeem-pledged-item
+    (:target :pawnbroking-isco-4213/PledgedItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Process the redemption of a pledged item upon full repayment, releasing the item from the vault slot."))
+
+  (action :pawnbroking-isco-4213/escalate-governor-decision
+    (:target :pawnbroking-isco-4213/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Route a governor decision to human-in-the-loop review when the actor encounters an ambiguous or borderline case."))
+
+  (action :pawnbroking-isco-4213/seal-vault-slot
+    (:target :pawnbroking-isco-4213/VaultSlot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seal a vault slot after item placement, restricting access until an authorized retrieval is initiated."))
+
+)
