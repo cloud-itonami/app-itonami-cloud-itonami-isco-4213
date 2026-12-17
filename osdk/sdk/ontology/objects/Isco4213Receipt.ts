@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LoanAgreement } from './LoanAgreement.js';
-import type { VaultSlot } from './VaultSlot.js';
-import type { AppraisalReport } from './AppraisalReport.js';
+import type { Isco4213SchemeEntry } from './Isco4213SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PledgedItem {
+export namespace Isco4213Receipt {
   export type PropertyKeys =
-    | 'categoryCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
-    | 'estimatedValue'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'isInVault'
-    | 'itemDescription'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vaultSlot';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly appraisalReports: AppraisalReport.ObjectSet;
-    readonly loanAgreements: LoanAgreement.ObjectSet;
-    readonly vaultSlots: VaultSlot.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4213SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CategoryCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly categoryCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,18 +58,6 @@ export namespace PledgedItem {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EstimatedValue'
-     */
-    readonly estimatedValue: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -85,21 +70,39 @@ export namespace PledgedItem {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsInVault'
+     *   display name: 'ReceiptId'
      */
-    readonly isInVault: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ItemDescription'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly itemDescription: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,41 +118,41 @@ export namespace PledgedItem {
     /**
      *   property status: active
      *
-     *   display name: 'VaultSlot'
+     *   display name: 'VerifiedAt'
      */
-    readonly vaultSlot: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PledgedItem, PledgedItem.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4213Receipt, Isco4213Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PledgedItem.Props = keyof PledgedItem.Props,
-  > = $Osdk.Instance<PledgedItem, OPTIONS, K>;
+    K extends keyof Isco4213Receipt.Props = keyof Isco4213Receipt.Props,
+  > = $Osdk.Instance<Isco4213Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PledgedItem.Props = keyof PledgedItem.Props,
+    K extends keyof Isco4213Receipt.Props = keyof Isco4213Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PledgedItem extends $ObjectTypeDefinition {
+export interface Isco4213Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PledgedItem';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco4213Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PledgedItem.ObjectSet;
-    props: PledgedItem.Props;
-    linksType: PledgedItem.Links;
-    strictProps: PledgedItem.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PledgedItem';
-    description: 'A physical item received as collateral in a pawn transaction, tracked from intake through vault storage to redemption or forfeiture.';
-    displayName: 'Pledged Item';
+    objectSet: Isco4213Receipt.ObjectSet;
+    props: Isco4213Receipt.Props;
+    linksType: Isco4213Receipt.Links;
+    strictProps: Isco4213Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4213Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4213.';
+    displayName: 'ISCO-4213 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,24 @@ export interface PledgedItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appraisalReports: $ObjectMetadata.Link<AppraisalReport, true>;
-      loanAgreements: $ObjectMetadata.Link<LoanAgreement, true>;
-      vaultSlots: $ObjectMetadata.Link<VaultSlot, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco4213SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CategoryCode'
+       *   display name: 'CanonicalTargetId'
        */
-      categoryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,18 +193,6 @@ export interface PledgedItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EstimatedValue'
-       */
-      estimatedValue: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,21 +205,39 @@ export interface PledgedItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsInVault'
+       *   display name: 'ReceiptId'
        */
-      isInVault: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemDescription'
+       *   display name: 'RepositoryAnchorId'
        */
-      itemDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,25 +253,25 @@ export interface PledgedItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VaultSlot'
+       *   display name: 'VerifiedAt'
        */
-      vaultSlot: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PledgedItem';
+    rid: 'ri.Isco4213Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PledgedItem = {
+export const Isco4213Receipt = {
   type: 'object',
-  apiName: 'PledgedItem',
+  apiName: 'Isco4213Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PledgedItem',
+    rid: 'ri.Isco4213Receipt',
   },
-} satisfies PledgedItem & { internalDoNotUseMetadata: { rid: string } } as PledgedItem;
+} satisfies Isco4213Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4213Receipt;

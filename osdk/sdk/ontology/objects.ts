@@ -1,6 +1,6 @@
-export { AppraisalReport } from './objects/AppraisalReport.js';
-export { BorrowerRecord } from './objects/BorrowerRecord.js';
-export { GovernorDecision } from './objects/GovernorDecision.js';
-export { LoanAgreement } from './objects/LoanAgreement.js';
-export { PledgedItem } from './objects/PledgedItem.js';
-export { VaultSlot } from './objects/VaultSlot.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco4213ConceptNode } from './objects/Isco4213ConceptNode.js';
+export { Isco4213CrosswalkEdge } from './objects/Isco4213CrosswalkEdge.js';
+export { Isco4213Receipt } from './objects/Isco4213Receipt.js';
+export { Isco4213SchemeEntry } from './objects/Isco4213SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
