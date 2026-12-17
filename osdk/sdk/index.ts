@@ -1,23 +1,16 @@
-export {
-  approveLoanAgreement,
-  escalateGovernorDecision,
-  holdLoanAgreement,
-  intakePledgedItem,
-  redeemPledgedItem,
-  sealVaultSlot,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AppraisalReport,
-  BorrowerRecord,
-  GovernorDecision,
-  LoanAgreement,
-  PledgedItem,
-  VaultSlot,
+  RepositoryAnchor,
+  Isco4213ConceptNode,
+  Isco4213CrosswalkEdge,
+  Isco4213Receipt,
+  Isco4213SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
